@@ -1,31 +1,22 @@
-from fastapi import FastAPI
-from app.schemas.user_schema import UserCreate
-from app.database.database import SessionLocal
-from app.models.user_model import User
-from app.utils.security import hash_password
-from app.schemas.user_schema import UserLogin
-from app.utils.security import verify_password
-from app.utils.jwt_handler import create_access_token
-from app.utils.jwt_handler import verify_token
-from fastapi import Header
-from app.schemas.user_schema import UserProfile
-from fastapi import Depends
-from sqlalchemy.orm import Session
 
-from app.dependencies import get_db
-from fastapi import APIRouter
+from fastapi import FastAPI
+
 from app.routers.auth import router as auth_router
 from app.routers.task import router as task_router
-
+from app.routers.project import router as project_router
 from app.routers import test
 
+app = FastAPI(
+    title="DevSync API",
+    description="Task and Project Management Backend",
+    version="1.0.0"
+)
 
-router = APIRouter()
-
-app = FastAPI()
 app.include_router(auth_router)
 app.include_router(task_router)
+app.include_router(project_router)
 app.include_router(test.router)
+
 
 @app.get("/")
 def root():

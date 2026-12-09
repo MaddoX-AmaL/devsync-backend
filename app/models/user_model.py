@@ -1,6 +1,10 @@
+
 from sqlalchemy import Column, Integer, String
-from app.database.database import Base
 from sqlalchemy.orm import relationship
+
+from app.database.database import Base
+
+
 class User(Base):
     __tablename__ = "users"
 
@@ -9,7 +13,5 @@ class User(Base):
     email = Column(String, unique=True)
     password = Column(String)
 
-    tasks = relationship(
-    "Task",
-    back_populates="owner"
-)
+    tasks = relationship("Task", back_populates="owner")
+    projects = relationship("Project", back_populates="owner")
